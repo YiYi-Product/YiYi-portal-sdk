@@ -1,6 +1,6 @@
 # `@yiyi/portal-sdk` 接口与开发参考指南
 
-本文档汇总 YiYi Media 自定义门户接口分层、`YiYiApiError` 错误码规范、限流与幂等规则、客户端安全导入机制，以及全部 18 个无头 React Hooks（100% 原生自绘，零 `/embed/*` 与 `iframe`）。完整的机器可读接口定义请参阅同目录下的：
+本文档汇总 YiYi Media 自定义门户接口分层、`YiYiApiError` 错误码规范、限流与幂等规则、客户端安全导入机制，以及全部 18 个无头 React Hooks（100% 原生自绘，零 `iframe` 嵌入）。完整的机器可读接口定义请参阅同目录下的：
 
 - [`openapi-portal-v1.yaml`](./openapi-portal-v1.yaml)（OpenAPI 3.1.0，101 条路径 / 50 个模型）
 - [`openapi-portal-v1.json`](./openapi-portal-v1.json)（与 YAML 完全一致的 JSON 版本）
@@ -46,7 +46,7 @@
 
 ### Tier 3 — 全量原生自绘重型能力（网页播放器 / 追更求片 / 个人网盘 302 / Apple TV）
 
-所有原官方重型模块现已全部开放标准接口与无头 React Hooks，彻底替代 `/embed/*` 与 `iframe`，可 100% 按自定义门户视觉风格原生自绘：
+所有重型用户模块均开放标准接口与无头 React Hooks，零 `iframe` 嵌入，可 100% 按自定义门户视觉风格原生自绘：
 
 | 模块 | SDK 命名空间 / Hook | 核心接口 | 说明 |
 |---|---|---|---|
@@ -134,7 +134,7 @@ class YiYiApiError extends Error {
 
 ## 7. 全部 18 个无头 React Hooks（`@yiyi/portal-sdk/react`）
 
-零 CSS、零 UI 框架绑定，需在应用根部包裹 `<PortalProvider client={portalClient}>`：
+零 CSS、零 UI 框架绑定，需在应用根部包裹 `<PortalProvider client={portalClient}>`（另提供底层上下文辅助 Hook `usePortalContext()`）：
 
 | Hook | 职责与核心返回值 |
 |---|---|

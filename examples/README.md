@@ -1,6 +1,6 @@
 # YiYi 自定义门户官方示例主题集（`examples/`）
 
-本目录提供 **4 套视觉与交互风格迥异、完整接入 `@yiyi/portal-sdk`、100% 原生自绘（零 `/embed/*` 与 `iframe`）、严格符合 Mode B CSP 规范** 的开源示例主题，并附带开箱即用的预编译静态托管包（`bundles/*.zip`）。每套主题均已覆盖登录（密码 / 2FA / MFA / Google / Telegram / MiniApp）、注册、找回密码、门户概览、每日签到、续期与积分兑换、客户端测速与密码校验一键导入、媒体库可见性与排序、观影历史、收藏、流量配额、邀请，以及**按各主题视觉风格全量自绘的 6 大重型模块**：原生网页播放器（HTML5 + `hls.js` + WebVTT 字幕 + 断点续播）、追更与求片订阅（含 `.torrent` 种子解析投递）、个人网盘 302（多驱动扫码/光鸭短信授权 + 目录选择器）、Apple TV 线路配对、安全中心与活跃登录设备管理。
+本目录提供 **4 套视觉与交互风格迥异、完整接入 `@yiyi/portal-sdk`、100% 原生自绘（零 `iframe` 嵌入）、严格符合 Mode B CSP 规范** 的开源示例主题，并附带开箱即用的预编译静态托管包（`bundles/*.zip`）。每套主题均已覆盖登录（密码 / 2FA / MFA / Google / Telegram / MiniApp）、注册、找回密码、门户概览、每日签到、续期与积分兑换、客户端测速与密码校验一键导入、媒体库可见性与排序、观影历史、收藏、流量配额、邀请，以及**按各主题视觉风格全量自绘的 6 大重型模块**：原生网页播放器（HTML5 + `hls.js` + WebVTT 字幕 + 断点续播）、追更与求片订阅（含 `.torrent` 种子解析投递）、个人网盘 302（多驱动扫码/光鸭短信授权 + 目录选择器）、Apple TV 线路配对、安全中心与活跃登录设备管理。
 
 ---
 
@@ -34,10 +34,10 @@
 
 ## 三、二次开发与重新打包
 
-如果想基于任意一套示例主题修改配色、文案、背景或新增页面模块：
+如果想基于任意一套示例主题修改配色、文案、背景或新增页面模块（环境要求：**Node.js >= 18**）：
 
 ```bash
-# 1. 在仓库根目录构建一次 @yiyi/portal-sdk
+# 1. 在仓库根目录构建一次 @yiyi/portal-sdk（必须先执行，示例主题通过本地路径引用根 dist/）
 npm ci && npm run build
 
 # 2. 进入目标主题目录（以 cinema-noir 为例）
@@ -45,6 +45,7 @@ cd examples/cinema-noir
 npm ci
 
 # 3. 离线 Mock 模式本地预览（内置 demo / tg2fa / mfa / admin 四个演示账号，无需真实 YiYi 后端）
+#    默认本地端口：cinema-noir / minimal-bento 为 5176，cyber-terminal / sakura-pastel 为 5177
 npm run dev:mock
 
 # 4. 或复制 .env.example 为 .env.local 连接真实 YiYi 站点联调

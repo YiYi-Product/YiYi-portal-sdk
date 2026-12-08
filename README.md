@@ -4,7 +4,7 @@ YiYi Media 官方自定义门户前端开发套件：**零运行时依赖 TypeSc
 
 ## 架构与能力一览
 
-自定义门户采用 **100% 无头（Headless）全量原生自绘架构**，零 `/embed/*` 与 `iframe` 割裂感，全站从登录页到网页播放器均保持 100% 统一视觉风格：
+自定义门户采用 **100% 无头（Headless）全量原生自绘架构**，零 `iframe` 嵌入割裂感，全站从登录页到网页播放器均保持 100% 统一视觉风格：
 
 - **基础门户与运营自服务**：登录页（密码 / Telegram / Google / MiniApp / 2FA / MFA）、注册页、找回密码、用户门户概览、每日签到与积分续期、客户端线路测速与一键导入、观影历史与收藏、流量配额、邀请码、个人资料与媒体库偏好。
 - **全量原生自绘 6 大重型模块**：原生网页播放器（`WebPlayerClient` / `useWebPlayer`，支持多线路测速、HTML5 + `hls.js`、片源/音轨/WebVTT 字幕与断点续播）、追更与求片订阅（`useSubscriptions`，含 TMDB 检索、片库缺集比对与 `.torrent` 种子解析投递）、个人网盘 302（`useCloudPool`，动态驱动表单、9 路扫码 + 光鸭短信授权与目录树选择）、Apple TV 配对（`useAppleTv`）、登录安全中心与活跃设备管理（`useAccountSecurity`）。所有接口严格隔离在 `portal_` 普通用户作用域内。
@@ -30,7 +30,7 @@ YiYi-portal-sdk/
 ├── starter/                    # Vite + React + TypeScript + Tailwind 干净起始模板
 │   ├── src/sdk/ & src/hooks/   # 协议与无头状态层（封装鉴权、轮询、幂等与安全校验）
 │   ├── src/theme/tokens.css    # 主题色与圆角设计变量
-│   ├── src/pages/              # 完整 12 套原生自绘业务页面（含网页播放器/追更/网盘 302/Apple TV/安全/设备）
+│   ├── src/pages/              # 登录/注册/找回密码 + 12 个原生自绘门户页面（含网页播放器/追更/网盘 302/Apple TV/安全/设备）
 │   └── scripts/build-bundle.mjs# 一键打包并校验 Mode B 托管包 dist.zip
 └── docs/
     ├── API_GUIDE.md            # 接口分层、错误码、限流幂等与 Hooks 详细参考
@@ -81,17 +81,19 @@ YiYi-portal-sdk/
 
 ### 第 1 步：克隆仓库并构建根目录 SDK
 
+> 环境要求：**Node.js >= 18**（推荐使用 Node.js 20 LTS）。
+
 ```bash
 git clone https://github.com/YiYi-Product/YiYi-portal-sdk.git
 cd YiYi-portal-sdk
 
 # 安装并构建根目录 @yiyi/portal-sdk
-npm install
+npm ci
 npm run build
 
 # 安装起始模板依赖
 cd starter
-npm install
+npm ci
 ```
 
 ### 第 2 步：离线 Mock 模式本地预览（无需连接真实 YiYi 后端）
@@ -104,7 +106,7 @@ npm run dev:mock
 
 | 用户名 | 演示场景 |
 |---|---|
-| `demo` | 直接登录进入完整用户门户（概览、每日签到验证码 `7 + 8 = 15`、积分/续期码续期、客户端线路与测速、观影历史、收藏、流量配额、邀请码、账号设置） |
+| `demo` | 直接登录进入完整用户门户（概览、每日签到验证码 `7 + 8 = 15`、积分/续期码续期、客户端线路与测速、观影历史、收藏、流量配额、邀请码、账号设置，以及 **6 大原生自绘模块**：Mock 媒体库网页播放器、追更求片、个人网盘 302、Apple TV 配对、安全中心与活跃登录设备） |
 | `tg2fa` | 触发 Telegram Bot 两步确认登录流（约 2 秒后自动模拟确认并通过 `redeem` 进入门户） |
 | `mfa` | 触发 TOTP 两步验证码校验（输入 `123456` 登录成功） |
 | `admin` | 演示 `ADMIN_USE_OFFICIAL_CONSOLE` 错误提示与一键前往 `/admin/` 的引导链接 |
@@ -365,8 +367,8 @@ YiYi Media 支持两种零侵入上线方式，均同时兼容单机版（`main`
    - 直接访问 `https://你的域名/admin/` 进入官方管理后台（永远不受自定义门户影响），或访问 `https://你的域名/?official=1` 强制加载官方登录页，随后在「系统配置 → 自定义门户」一键回滚或切回官方默认模式。
 6. **开启 Telegram Login Widget 后浏览器控制台出现 `EvalError`？**
    - 上游 `https://telegram.org/js/telegram-widget.js` 在解析 `data-onauth` 属性时内部调用了 `new Function(...)`，在严格 CSP（未开启 `'unsafe-eval'`）下会触发控制台报错。**切勿为了消除该报错在 CSP 中放开 `'unsafe-eval'`**；如需零控制台报错，请改用 Telegram ID 免密确认登录（`startTelegramLogin`）、Telegram MiniApp 登录（`loginWithTelegramMiniApp`），或改用 Widget 的 `data-auth-url` 跳转回调模式。
-7. **外部自定义门户打开 WebPlayer 播放失败 / 提示 CORS 冲突？**
-   - 请同时检查两点：① HTTPS 页面下所有播放节点（Play Agent）必须全部为 `https://`（避免 Mixed Content 拦截）；② **`YiYi-play-agent` 自身已经输出完整 CORS 头，切勿在 Play Agent 外层 Nginx/Caddy 反代上再次添加 `Access-Control-Allow-Origin`**，否则会出现重复头导致浏览器直接拒绝播放。
+7. **外部自定义门户打开 WebPlayer 播放失败 / 节点未显示 / 提示 CORS 冲突？**
+   - 请同时检查两点：① HTTPS 页面下所有播放节点（Play Agent）必须全部使用 `https://`（SDK 在 HTTPS 门户下会自动过滤 `http://` 线路避免触发浏览器 Mixed Content 拦截，若发现某节点未出现在播放器线路列表中，请先为其配置 HTTPS）；② **`YiYi-play-agent` 自身已经输出完整 CORS 头，切勿在 Play Agent 外层 Nginx/Caddy 反代上再次添加 `Access-Control-Allow-Origin`**，否则会出现重复头导致浏览器直接拒绝播放。
 
 ---
 
