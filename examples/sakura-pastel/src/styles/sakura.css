@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sk-surface: 255 249 251;
+  --sk-surface-elevated: 255 255 255;
+  --sk-surface-muted: 253 242 248;
+  --sk-border: 244 114 182;
+  --sk-accent: 236 72 153;
+  --sk-accent-fg: 255 255 255;
+  --sk-success: 16 185 129;
+  --sk-warning: 217 119 6;
+  --sk-danger: 225 29 72;
+}
+
+.portal-card {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(236, 72, 153, 0.16);
+  box-shadow:
+    0 18px 42px -24px rgba(236, 72, 153, 0.25),
+    0 6px 18px -12px rgba(139, 92, 246, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.portal-input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1.5px solid rgba(236, 72, 153, 0.2);
+  background: rgba(255, 249, 251, 0.94);
+  color: #3b2337;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.portal-input:focus {
+  border-color: #ec4899;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.58rem 1.15rem;
+  box-shadow: 0 10px 24px -10px rgba(236, 72, 153, 0.55);
+  transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease;
+}
+
+.portal-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.portal-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.portal-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(236, 72, 153, 0.2);
+  background: rgba(255, 255, 255, 0.88);
+  color: #6b3b62;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.48rem 0.95rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.portal-btn-secondary:hover:not(:disabled) {
+  background: #fff5f9;
+  border-color: rgba(236, 72, 153, 0.36);
+}
+
+.portal-btn-secondary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    color: #3b2337;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(251, 207, 232, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(221, 214, 254, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 52% 92%, rgba(254, 215, 170, 0.36) 0%, transparent 44%),
+      linear-gradient(155deg, #fff9fb 0%, #fdf2f8 52%, #eef2ff 100%);
+    background-attachment: fixed;
+    font-family: "SF Pro Rounded", "Hiragino Maru Gothic ProN", "PingFang SC", "Quicksand",
+      "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.sakura-card {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(236, 72, 153, 0.14);
+  box-shadow:
+    0 18px 42px -24px rgba(236, 72, 153, 0.25),
+    0 6px 18px -12px rgba(139, 92, 246, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.sakura-input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1.5px solid rgba(236, 72, 153, 0.18);
+  background: rgba(255, 249, 251, 0.92);
+  color: #3b2337;
+  padding: 0.68rem 0.95rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.sakura-input:focus {
+  border-color: #ec4899;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+}
+
+.sakura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.25rem;
+  box-shadow: 0 10px 24px -10px rgba(236, 72, 153, 0.55);
+  transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease;
+}
+
+.sakura-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.sakura-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.sakura-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.sakura-btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(236, 72, 153, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: #6b3b62;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.5rem 1rem;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.sakura-btn-soft:hover:not(:disabled) {
+  background: #fff5f9;
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+.sakura-btn-soft:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@keyframes sakura-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(18px, -18px, 0) rotate(12deg);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes sakura-petal-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(70px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sakura-stamp-pop {
+  0% {
+    transform: scale(1.7) rotate(-14deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.92) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sakura-confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.sakura-orb {
+  animation: sakura-float 11s ease-in-out infinite;
+}
+
+.sakura-petal {
+  animation: sakura-petal-drift var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+.sakura-stamp-anim {
+  animation: sakura-stamp-pop 420ms cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+}
+
+.sakura-confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: sakura-confetti-burst 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-orb,
+  .sakura-petal,
+  .sakura-stamp-anim,
+  .sakura-confetti-piece {
+    animation: none !important;
+  }
+}

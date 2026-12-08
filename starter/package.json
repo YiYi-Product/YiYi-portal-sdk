@@ -1,0 +1,39 @@
+{
+  "name": "yiyi-portal-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official Vite + React + TypeScript starter template for building custom YiYi Media Login & User Portal UIs.",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "VITE_MOCK_MODE=1 vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:bundle": "vite build --base=./ && node scripts/build-bundle.mjs",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@yiyi/portal-sdk": "file:..",
+    "hls.js": "^1.5.18",
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  }
+}

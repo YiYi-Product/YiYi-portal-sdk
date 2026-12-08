@@ -1,0 +1,34 @@
+/*
+ * YiYi Custom Portal — Design Tokens
+ * Restyle the entire portal by adjusting these CSS custom properties.
+ */
+:root {
+  --portal-surface: #0b0f17;
+  --portal-surface-elevated: #131a26;
+  --portal-surface-muted: #1b2434;
+  --portal-ink: #f1f5f9;
+  --portal-ink-muted: #94a3b8;
+  --portal-accent: #38bdf8;
+  --portal-accent-hover: #0ea5e9;
+  --portal-accent-fg: #082f49;
+  --portal-border: rgba(148, 163, 184, 0.18);
+  --portal-danger: #f43f5e;
+  --portal-success: #10b981;
+  --portal-warning: #f59e0b;
+  --portal-radius-card: 16px;
+  --portal-radius-control: 10px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --portal-surface: #f8fafc;
+    --portal-surface-elevated: #ffffff;
+    --portal-surface-muted: #f1f5f9;
+    --portal-ink: #0f172a;
+    --portal-ink-muted: #475569;
+    --portal-accent: #0284c7;
+    --portal-accent-hover: #0369a1;
+    --portal-accent-fg: #ffffff;
+    --portal-border: rgba(15, 23, 42, 0.12);
+  }
+}

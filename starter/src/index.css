@@ -1,0 +1,88 @@
+@import "./theme/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--portal-surface);
+    color: var(--portal-ink);
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.portal-card {
+  background-color: var(--portal-surface-elevated);
+  border: 1px solid var(--portal-border);
+  border-radius: var(--portal-radius-card);
+}
+
+.portal-input {
+  width: 100%;
+  background-color: var(--portal-surface-muted);
+  border: 1px solid var(--portal-border);
+  border-radius: var(--portal-radius-control);
+  color: var(--portal-ink);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.portal-input:focus {
+  border-color: var(--portal-accent);
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--portal-accent);
+  color: var(--portal-accent-fg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--portal-radius-control);
+  padding: 0.625rem 1rem;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.portal-btn:hover:not(:disabled) {
+  background-color: var(--portal-accent-hover);
+}
+
+.portal-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.portal-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--portal-surface-muted);
+  border: 1px solid var(--portal-border);
+  color: var(--portal-ink);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: var(--portal-radius-control);
+  padding: 0.55rem 0.9rem;
+  transition: border-color 150ms ease;
+}
+
+.portal-btn-secondary:hover:not(:disabled) {
+  border-color: var(--portal-accent);
+}

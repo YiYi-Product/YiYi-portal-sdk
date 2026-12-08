@@ -1,0 +1,35 @@
+{
+  "name": "yiyi-portal-sakura-pastel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Warm sakura-cream pastel anime community custom portal theme for YiYi Media with visual Check-in Stamp Calendar, Quick Connect Drawer, and Poster Gallery.",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "VITE_MOCK_MODE=1 vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build --base=./",
+    "build:bundle": "vite build --base=./ && node scripts/build-bundle.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@yiyi/portal-sdk": "file:../..",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "hls.js": "^1.5.18",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "@types/qrcode": "^1.5.5"
+  }
+}

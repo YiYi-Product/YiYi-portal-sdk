@@ -1,0 +1,15 @@
+node_modules/
+dist/
+starter/node_modules/
+starter/dist/
+starter/dist.zip
+examples/*/node_modules/
+examples/*/dist/
+.env
+.env.local
+starter/.env
+starter/.env.local
+examples/*/.env*
+!examples/*/.env.example
+*.tsbuildinfo
+.DS_Store
